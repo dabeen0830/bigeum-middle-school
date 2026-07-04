@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>빛나는 내일을 준비하는 방과후학교 안내</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts (Noto Sans KR & Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans KR', 'Inter', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen">
+
+    <!-- 상단 긴급 공지 배너 -->
+    <div class="bg-amber-500 text-white text-sm font-medium py-2.5 px-4 text-center flex items-center justify-center gap-2">
+        <i class="fa-solid fa-bell animate-bounce"></i>
+        <span><strong>[중요 공지]</strong> 2026학년도 1분기 방과후학교 신청 기간은 <strong>7월 6일(월) 오전 9시</strong>부터 선착순 접수됩니다!</span>
+    </div>
+
+    <!-- 네비게이션 헤더 -->
+    <nav class="bg-white shadow-sm border-b border-slate-100 sticky top-0 z-40 backdrop-blur-md bg-white/90">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-600 to-sky-400 flex items-center justify-center text-white shadow-md shadow-primary-100">
+                    <i class="fa-solid fa-graduation-cap text-lg"></i>
+                </div>
+                <div>
+                    <span class="text-xs text-slate-400 block font-semibold tracking-wider">FUTURE-READY SCHOOL</span>
+                    <span class="text-lg font-bold text-slate-800 tracking-tight">늘푸른초등학교 방과후학교</span>
+                </div>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="#schedule-section" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition">강좌소개</a>
+                <a href="#process-section" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition">신청절차</a>
+                <a href="#faq-section" class="text-sm font-medium text-slate-600 hover:text-primary-600 transition">자주묻는질문</a>
+                <button onclick="scrollToCart()" class="relative p-2 text-slate-600 hover:text-primary-600 transition">
+                    <i class="fa-solid fa-calendar-check text-xl"></i>
+                    <span id="cart-badge" class="absolute -top-1 -right-1 bg-rose-500 text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center font-bold hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 히어로 비주얼 영역 -->
+    <header class="bg-gradient-to-br from-primary-800 via-primary-700 to-slate-900 text-white py-16 px-4 relative overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(56,189,248,0.2),transparent_50%)]"></div>
+        <div class="max-w-5xl mx-auto text-center relative z-10">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/10 text-sky-200 text-xs font-semibold uppercase tracking-wider mb-6">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                2026학년도 1분기 학생 모집 안내
+            </span>
+            <h1 class="text-3xl md:text-5xl font-black tracking-tight leading-tight mb-6">
+                배움이 즐겁고 <br class="md:hidden"> 꿈이 자라는 방과후학교
+            </h1>
+            <p class="text-lg text-sky-100/90 max-w-2xl mx-auto font-light leading-relaxed mb-8">
+                창의 융합 IT 교육부터 예술·체육 감성 교육까지, 학생의 꿈과 끼를 키우는 다양하고 우수한 교육 프로그램을 소개합니다.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#schedule-section" class="bg-white text-primary-700 hover:bg-sky-50 px-6 py-3.5 rounded-xl font-bold transition-all shadow-lg hover:shadow-xl hover:-translate-y-0.5 flex items-center gap-2">
+                    <i class="fa-solid fa-magnifying-glass"></i> 개설 강좌 둘러보기
+                </a>
+                <a href="#process-section" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white px-6 py-3.5 rounded-xl font-semibold transition-all flex items-center gap-2">
+                    수강 신청 매뉴얼 <i class="fa-solid fa-arrow-down"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 컨텐츠 영역 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- 일정 하이라이트 요약 카드 -->
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4 hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-primary-50 flex items-center justify-center text-primary-600 shrink-0">
+                    <i class="fa-solid fa-calendar text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">신청 접수 일정</h4>
+                    <p class="text-sm text-slate-500">2026. 07. 06(월) 09:00 ~ <br>2026. 07. 10(금) 18:00 (선착순)</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4 hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-teal-50 flex items-center justify-center text-teal-600 shrink-0">
+                    <i class="fa-solid fa-clock text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">운영 기간 및 요일</h4>
+                    <p class="text-sm text-slate-500">2026. 07. 13(월) ~ 10. 02(금) <br>총 10주간 운영 (주 1~2회)</p>
+                </div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 flex items-start gap-4 hover:shadow-md transition">
+                <div class="w-12 h-12 rounded-xl bg-indigo-50 flex items-center justify-center text-indigo-600 shrink-0">
+                    <i class="fa-solid fa-id-card-clip text-xl"></i>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-800 mb-1">대상 및 수강료</h4>
+                    <p class="text-sm text-slate-500">본교 1~6학년 재학생 전체 <br>강좌별 수강료 상이 (재료비 별도)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 프로그램 찾기 & 관심 강좌 담기 구조 -->
+        <section id="schedule-section" class="scroll-mt-20">
+            <div class="flex flex-col lg:flex-row gap-8">
+                
+                <!-- 왼쪽: 강좌 검색 필터 및 리스트 (Lg 기준 2/3) -->
+                <div class="w-full lg:w-2/3">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h3 class="text-2xl font-bold text-slate-900 tracking-tight">개설 프로그램 탐색</h3>
+                            <p class="text-slate-500 text-sm mt-1">원하는 요일, 학년, 카테고리를 선택하여 맞춤 강좌를 찾아보세요.</p>
+                        </div>
+                    </div>
+
+                    <!-- 검색 필터 위젯 -->
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-100 space-y-4 mb-6">
+                        <!-- 키워드 검색 -->
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-4 top-3.5 text-slate-400"></i>
+                            <input type="text" id="class-search" placeholder="배우고 싶은 강좌명 또는 강사명을 입력해 보세요 (예: 로봇, 코딩...)" 
+                                   class="w-full pl-11 pr-4 py-3 rounded-xl bg-slate-50 border border-slate-200 focus:outline-none focus:border-primary-600 focus:bg-white transition text-sm">
+                        </div>
+
+                        <!-- 학년/요일 카테고리 필터 -->
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-semibold text-slate-400 w-full mb-1">대상 학년</span>
+                            <button onclick="filterGrade('all')" id="grade-btn-all" class="filter-btn-grade active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-primary-600 text-white shadow-sm">전체 학년</button>
+                            <button onclick="filterGrade('lower')" id="grade-btn-lower" class="filter-btn-grade px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200">저학년 (1~3학년)</button>
+                            <button onclick="filterGrade('upper')" id="grade-btn-upper" class="filter-btn-grade px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200">고학년 (4~6학년)</button>
+                        </div>
+
+                        <div class="flex flex-wrap gap-2">
+                            <span class="text-xs font-semibold text-slate-400 w-full mb-1">프로그램 분야</span>
+                            <button onclick="filterCategory('all')" id="cat-btn-all" class="filter-btn-cat active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-primary-600 text-white shadow-sm">전체 분야</button>
+                            <button onclick="filterCategory('it')" id="cat-btn-it" class="filter-btn-cat px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200">🤖 창의/IT</button>
+                            <button onclick="filterCategory('art')" id="cat-btn-art" class="filter-btn-cat px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200">🎨 미술/음악</button>
+                            <button onclick="filterCategory('sports')" id="cat-btn-sports" class="filter-btn-cat px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200">⚽ 체육/활동</button>
+                            <button onclick="filterCategory('study')" id="cat-btn-study" class="filter-btn-cat px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200">📚 교과/외국어</button>
+                        </div>
+                    </div>
+
+                    <!-- 강좌 카드 그리드 목록 -->
+                    <div id="class-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- JS에 의해 강좌 카드가 이곳에 동적으로 로드됩니다. -->
+                    </div>
+                </div>
+
+                <!-- 오른쪽: 마이 시뮬레이션 일정표 & 수강신청 안내 (Lg 기준 1/3) -->
+                <div class="w-full lg:w-1/3 space-y-6">
+                    <!-- 관심 강좌 플래너 (장바구니) -->
+                    <div id="planner-box" class="bg-white p-6 rounded-2xl shadow-md border-2 border-primary-100 sticky top-24">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                            <h4 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                                <i class="fa-solid fa-calendar-check text-primary-600"></i>
+                                관심 강좌 플래너
+                            </h4>
+                            <span id="planner-count" class="bg-primary-50 text-primary-600 text-xs font-bold px-2.5 py-1 rounded-full">0개 선택됨</span>
+                        </div>
+
+                        <!-- 비어있을 때 메시지 -->
+                        <div id="planner-empty" class="text-center py-10">
+                            <div class="w-16 h-16 bg-slate-50 text-slate-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                <i class="fa-solid fa-folder-open text-2xl"></i>
+                            </div>
+                            <p class="text-sm text-slate-400 font-medium">강좌 카드의 <strong class="text-primary-600">수강 설계 추가</strong> 버튼을 <br>눌러 일정을 구상해 보세요.</p>
+                        </div>
+
+                        <!-- 담긴 강좌 목록 리스트 -->
+                        <div id="planner-items" class="space-y-3 max-h-[250px] overflow-y-auto custom-scrollbar mb-4 hidden">
+                            <!-- JS를 통해 동적 생성 -->
+                        </div>
+
+                        <!-- 요일 중복 경고 메시지 -->
+                        <div id="conflict-warning" class="bg-rose-50 border border-rose-100 text-rose-600 p-3 rounded-xl text-xs flex items-start gap-2 hidden mb-4">
+                            <i class="fa-solid fa-triangle-exclamation mt-0.5 shrink-0"></i>
+                            <div>
+                                <strong class="font-semibold block mb-0.5">수강 요일 중복 주의!</strong>
+                                동일한 요일에 수업 일정이 겹치는 강좌가 존재합니다. 요일을 확인하세요.
+                            </div>
+                        </div>
+
+                        <!-- 총 예상 금액 및 모의 통계 -->
+                        <div id="planner-summary" class="bg-slate-50 p-4 rounded-xl space-y-2 hidden text-sm">
+                            <div class="flex justify-between text-slate-500">
+                                <span>총 수업 강좌수</span>
+                                <span id="summary-qty" class="font-semibold text-slate-800">0과목</span>
+                            </div>
+                            <div class="flex justify-between text-slate-500">
+                                <span>예상 총 교육 수강료</span>
+                                <span class="text-xs text-slate-400">(*재료비 별도)</span>
+                            </div>
+                            <div class="flex justify-between items-baseline border-t border-slate-200/60 pt-2 mt-2">
+                                <span class="font-bold text-slate-800">총 합계</span>
+                                <span id="summary-total" class="text-lg font-extrabold text-primary-700">0원</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-5 space-y-2">
+                            <button onclick="sharePlan()" class="w-full bg-slate-800 hover:bg-slate-900 text-white py-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-share-nodes"></i> 내 계획 저장 / 친구에게 공유
+                            </button>
+                            <button onclick="resetPlanner()" class="w-full border border-slate-200 hover:bg-slate-50 text-slate-500 py-2.5 rounded-xl text-xs font-semibold transition">
+                                플래너 초기화
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 신청 요령 배너 카드 -->
+                    <div class="bg-gradient-to-br from-indigo-900 to-slate-900 text-white p-6 rounded-2xl shadow-sm relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-32 h-32 bg-indigo-500/10 rounded-full blur-2xl"></div>
+                        <h4 class="font-bold text-base mb-2">💡 신청 경쟁률 극복 비법!</h4>
+                        <p class="text-xs text-indigo-200 leading-relaxed mb-4">
+                            동시에 많은 인원이 접속하면 오류가 날 수 있습니다. 희망하는 강좌를 미리 순위별로 정해둔 뒤, 서버 시작시간에 맞춰 즉시 신청을 누르세요.
+                        </p>
+                        <a href="#process-section" class="text-xs font-bold text-sky-300 hover:underline inline-flex items-center gap-1">
+                            자세한 접수 방법 확인 <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 신청 방법 & 프로세스 가이드 타임라인 -->
+        <section id="process-section" class="py-16 border-t border-b border-slate-100 my-16 scroll-mt-20">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold text-primary-600 tracking-wider uppercase">HOW TO APPLY</span>
+                <h3 class="text-3xl font-bold text-slate-900 mt-2">방과후학교 신청 프로세스</h3>
+                <p class="text-slate-500 text-sm mt-3">신청 시작부터 수업 시작일까지 아래 절차를 거쳐 진행됩니다.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <!-- 가이드라인 점선 (데스크톱용) -->
+                <div class="hidden md:block absolute top-1/4 left-[10%] right-[10%] border-t-2 border-dashed border-slate-200 z-0"></div>
+
+                <div class="relative z-10 text-center bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-100 text-primary-600 flex items-center justify-center text-lg font-bold mx-auto mb-4 shadow-sm">
+                        01
+                    </div>
+                    <h5 class="font-bold text-base text-slate-800 mb-1.5">희망 강좌 점검</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">위 플래너를 사용하여 중복 요일 및 희망 예산을 사전에 설계합니다.</p>
+                </div>
+
+                <div class="relative z-10 text-center bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-600 text-white flex items-center justify-center text-lg font-bold mx-auto mb-4 shadow-md">
+                        02
+                    </div>
+                    <h5 class="font-bold text-base text-slate-800 mb-1.5">선착순 온라인 접수</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">7월 6일 오전 9시 정각, 학교 모바일 스마트 앱 혹은 PC 홈페이지를 열고 신청을 진행합니다.</p>
+                </div>
+
+                <div class="relative z-10 text-center bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-lg font-bold mx-auto mb-4 shadow-sm">
+                        03
+                    </div>
+                    <h5 class="font-bold text-base text-slate-800 mb-1.5">개강 확정 안내</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">수강 가능 최소 인원 확보 시 수강생 확정 문자가 발송되며 납부 고지서가 발행됩니다.</p>
+                </div>
+
+                <div class="relative z-10 text-center bg-white p-6 rounded-2xl border border-slate-100 shadow-sm">
+                    <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-lg font-bold mx-auto mb-4 shadow-sm">
+                        04
+                    </div>
+                    <h5 class="font-bold text-base text-slate-800 mb-1.5">분기 수업 개시</h5>
+                    <p class="text-xs text-slate-500 leading-relaxed">7월 13일부터 지정된 요일 및 교실로 출석하여 즐겁게 수업에 참여합니다.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 자주 묻는 질문 (FAQ) -->
+        <section id="faq-section" class="max-w-3xl mx-auto scroll-mt-20">
+            <div class="text-center mb-10">
+                <span class="text-xs font-bold text-primary-600 tracking-wider uppercase">F.A.Q</span>
+                <h3 class="text-2xl font-bold text-slate-900 mt-2">자주 묻는 질문</h3>
+                <p class="text-slate-500 text-sm mt-2">방과후학교 신청 및 운영과 관련해 많은 문의가 오는 질문들을 추렸습니다.</p>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-white border border-slate-100 rounded-xl overflow-hidden transition-all shadow-sm">
+                    <button onclick="toggleFaq(1)" class="w-full px-6 py-4 text-left font-bold text-sm md:text-base flex items-center justify-between hover:bg-slate-50 transition">
+                        <span>Q. 선착순 접수가 마감되면 대기 신청은 어떻게 하나요?</span>
+                        <i id="faq-icon-1" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-1" class="hidden px-6 pb-5 text-sm text-slate-500 border-t border-slate-100/60 pt-4 leading-relaxed">
+                        정원이 모두 마감되면 순차적으로 대기자로 자동 등록됩니다. 정규 등록자 중에서 취소 사유가 발생할 시, 등록 순번에 따라 담임교사 혹은 교무실에서 개별 유선 전화를 통해 안내해 드립니다.
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-xl overflow-hidden transition-all shadow-sm">
+                    <button onclick="toggleFaq(2)" class="w-full px-6 py-4 text-left font-bold text-sm md:text-base flex items-center justify-between hover:bg-slate-50 transition">
+                        <span>Q. 재료비와 교재비는 어떻게 납부하나요?</span>
+                        <i id="faq-icon-2" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-2" class="hidden px-6 pb-5 text-sm text-slate-500 border-t border-slate-100/60 pt-4 leading-relaxed">
+                        강의 계획에 맞추어 수강비와 별도로 교재비 및 재료비가 청구될 수 있습니다. 매월 학교 스쿨뱅킹 혹은 등록된 교육용 이체 계좌를 통해 일괄 청구 및 자동납부 처리되니 사전에 확인해 주세요.
+                    </div>
+                </div>
+
+                <div class="bg-white border border-slate-100 rounded-xl overflow-hidden transition-all shadow-sm">
+                    <button onclick="toggleFaq(3)" class="w-full px-6 py-4 text-left font-bold text-sm md:text-base flex items-center justify-between hover:bg-slate-50 transition">
+                        <span>Q. 환불 기준이나 수강 취소 규정은 무엇인가요?</span>
+                        <i id="faq-icon-3" class="fa-solid fa-chevron-down text-slate-400 transition-transform"></i>
+                    </button>
+                    <div id="faq-ans-3" class="hidden px-6 pb-5 text-sm text-slate-500 border-t border-slate-100/60 pt-4 leading-relaxed">
+                        방과후학교 운영 규정에 근거하여 환불이 적용됩니다. 수업 시작 전에는 100% 반환되며, 총 수업시간 진행 상태(예: 1/3 경과 전, 1/2 경과 전)에 따라 일할 환불 또는 분기별 환불 정산 기준이 다르게 계산됩니다.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 세부 강좌 정보 상세 모달 다이얼로그 -->
+    <div id="detail-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 items-center justify-center hidden p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden relative transform transition-all">
+            <!-- 모달 헤더 -->
+            <div id="modal-header-bg" class="p-6 text-white relative">
+                <button onclick="closeModal()" class="absolute right-5 top-5 text-white/80 hover:text-white transition bg-black/10 hover:bg-black/20 p-2 rounded-full w-8 h-8 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="modal-category" class="bg-white/20 text-white text-xs font-semibold px-2.5 py-1 rounded-md tracking-wider">창의/IT</span>
+                <h3 id="modal-title" class="text-xl font-bold mt-2">창의 로봇 과학 교실</h3>
+                <p id="modal-subtitle" class="text-sm text-white/80 mt-1">김철수 전문 강사</p>
+            </div>
+            <!-- 모달 내용 -->
+            <div class="p-6 space-y-4 max-h-[70vh] overflow-y-auto custom-scrollbar">
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-xs block font-semibold mb-0.5">운영 대상</span>
+                        <span id="modal-target" class="font-semibold text-slate-800">1~3학년</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-xs block font-semibold mb-0.5">수업 시간</span>
+                        <span id="modal-time" class="font-semibold text-slate-800">화, 목 / 14:00~15:30</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-xs block font-semibold mb-0.5">교육 강사</span>
+                        <span id="modal-instructor" class="font-semibold text-slate-800">미공개</span>
+                    </div>
+                    <div class="bg-slate-50 p-3 rounded-xl border border-slate-100">
+                        <span class="text-slate-400 text-xs block font-semibold mb-0.5">수강료 (월)</span>
+                        <span id="modal-cost" class="font-bold text-primary-700">30,000원</span>
+                    </div>
+                </div>
+                
+                <div class="space-y-2">
+                    <h5 class="font-bold text-sm text-slate-800">📋 강의 목적 및 특장점</h5>
+                    <p id="modal-desc" class="text-slate-500 text-sm leading-relaxed">
+                        로봇 조립과 소프트웨어 제어를 병행하여 과학적 상상력과 논리적 문제 해결 능력을 균형 있게 육성하는 융합 미래 교육입니다.
+                    </p>
+                </div>
+
+                <div class="space-y-2 bg-amber-50 border border-amber-100 p-4 rounded-xl text-xs text-amber-800">
+                    <h5 class="font-bold flex items-center gap-1.5 mb-1 text-amber-900">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        부대 비용 필수 확인 안내
+                    </h5>
+                    <p id="modal-additional">
+                        - 실습용 기본 로봇 키트 구매 필요 (별도 청구 비용: 약 55,000원)<br>
+                        - 준비물: 연필, 노트북 혹은 전용 스마트패드 (학교 지원 가능)
+                    </p>
+                </div>
+            </div>
+            <!-- 모달 푸터 -->
+            <div class="p-4 border-t border-slate-100 flex gap-2">
+                <button onclick="closeModal()" class="flex-1 border border-slate-200 hover:bg-slate-50 text-slate-500 py-3 rounded-xl text-sm font-semibold transition">
+                    닫기
+                </button>
+                <button id="modal-action-btn" class="flex-1 bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-xl text-sm font-bold transition">
+                    관심 강좌에 추가
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 공유 성공 토스트 알림 메세지 박스 -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-800 text-white px-6 py-3 rounded-xl shadow-xl font-medium text-sm flex items-center gap-2 z-50 transition-all transform translate-y-20 opacity-0 pointer-events-none">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">내용이 복사되었습니다.</span>
+    </div>
+
+    <!-- 하단 푸터 정보 -->
+    <footer class="bg-slate-900 text-slate-400 py-12 px-4 mt-24 border-t border-slate-800 text-sm">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="space-y-3">
+                <div class="flex items-center gap-2.5 text-white">
+                    <div class="w-8 h-8 rounded-lg bg-primary-600 flex items-center justify-center text-white font-bold">푸</div>
+                    <span class="font-extrabold text-base tracking-wide">늘푸른초등학교 방과후학교</span>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">
+                    꿈과 배움이 하나 되는 열린 교육 공간을 만듭니다. 미래 사회를 주도할 자기 주도적인 건강한 어린이 양성.
+                </p>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-3">📞 문의 및 지원 연락처</h5>
+                <ul class="space-y-2 text-xs">
+                    <li><strong class="text-slate-300">방과후 지원센터:</strong> 02-3456-7890</li>
+                    <li><strong class="text-slate-300">학교 대표 행정실:</strong> 02-3456-7800</li>
+                    <li><strong class="text-slate-300">상담 운영 시간:</strong> 평일 13:00 ~ 17:00 (주말 공휴일 제외)</li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="text-white font-bold mb-3">💾 저작권 및 공지 관련</h5>
+                <p class="text-xs text-slate-500 leading-relaxed mb-2">
+                    본 시스템에 게시된 모든 자료의 무단 배포를 금지합니다. 원활한 수강신청을 위해 사전에 학교 모바일 앱 설치 여부와 사용자 인증 완료를 당부드립니다.
+                </p>
+                <span class="text-slate-600 text-[11px] block">© 2026 Evergreen Elementary School. All Rights Reserved.</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 개설 강좌 데이터
+        const classesData = [
+            {
+                id: 1,
+                title: "창의 로봇 과학 교실",
+                instructor: "김철수 수석 강사",
+                category: "it",
+                categoryKo: "🤖 창의/IT",
+                target: "1~3학년",
+                targetType: "lower",
+                time: "화, 목 / 14:30 ~ 16:00",
+                days: ["화", "목"],
+                cost: 30000,
+                desc: "조립 모듈과 코딩 블록을 활용하여 기초적인 제어 메커니즘을 학습하고 과학적 흥미를 일깨웁니다.",
+                color: "from-sky-500 to-blue-600",
+                supplies: "실습용 로봇 교재 키트 필요 (별도 구매, 55,000원)"
+            },
+            {
+                id: 2,
+                title: "어린이 코딩 가치 블록",
+                instructor: "이지은 IT 전문 연구원",
+                category: "it",
+                categoryKo: "🤖 창의/IT",
+                target: "4~6학년",
+                targetType: "upper",
+                time: "월, 수 / 15:00 ~ 16:30",
+                days: ["월", "수"],
+                cost: 35000,
+                desc: "엔트리와 스크래치 교육을 넘어 직접 웹과 어플을 간편하게 빌드하고 논리적 computational thinking을 유도합니다.",
+                color: "from-sky-500 to-blue-600",
+                supplies: "교무용 태블릿 PC 기본 제공"
+            },
+            {
+                id: 3,
+                title: "클래식 바이올린 앙상블",
+                instructor: "박소윤 수석 단원",
+                category: "art",
+                categoryKo: "🎨 미술/음악",
+                target: "3~6학년",
+                targetType: "upper",
+                time: "금 / 14:00 ~ 15:30",
+                days: ["금"],
+                cost: 40000,
+                desc: "체계적인 운지법과 활 쓰기 교육을 거쳐 명곡을 연주하며, 정기 학교 음악제 참여 자격을 취득합니다.",
+                color: "from-purple-500 to-indigo-600",
+                supplies: "개인 소장 바이올린 준비 요망 (부득이한 경우 학교 대여 가능)"
+            },
+            {
+                id: 4,
+                title: "키즈 요가 & 감성 발레",
+                instructor: "한유정 안무가",
+                category: "sports",
+                categoryKo: "⚽ 체육/활동",
+                target: "1~2학년",
+                targetType: "lower",
+                time: "화, 목 / 13:30 ~ 15:00",
+                days: ["화", "목"],
+                cost: 28000,
+                desc: "성장기 아이들의 올바른 척추 및 유연한 신체 균형 성장을 자극하는 즐겁고 가벼운 무용 체육 놀이식 강좌입니다.",
+                color: "from-emerald-500 to-teal-600",
+                supplies: "개인 간편 체육복장 및 매트 지참"
+            },
+            {
+                id: 5,
+                title: "창작 디자인 미술 교실",
+                instructor: "정민재 미술학 박사",
+                category: "art",
+                categoryKo: "🎨 미술/음악",
+                target: "1~4학년",
+                targetType: "lower",
+                time: "월, 수 / 14:30 ~ 16:00",
+                days: ["월", "수"],
+                cost: 32000,
+                desc: "명화의 감상 분석, 도예 찰흙 빚기 등 다양하고 재미있는 재료 배합으로 개성 넘치는 자기 표현 및 디자인 역량을 기릅니다.",
+                color: "from-purple-500 to-indigo-600",
+                supplies: "기초 스케치 수채화 도구 세트 포함"
+            },
+            {
+                id: 6,
+                title: "신나는 인라인 스케이트",
+                instructor: "최원우 생활체육지도사",
+                category: "sports",
+                categoryKo: "⚽ 체육/활동",
+                target: "3~6학년",
+                targetType: "upper",
+                time: "수 / 15:30 ~ 17:00",
+                days: ["수"],
+                cost: 25000,
+                desc: "기초적인 활주 밸런스와 비상 정지 수칙을 익혀 안전하게 야외 인라인 활동을 만끽하며 기초 체력을 증진합니다.",
+                color: "from-emerald-500 to-teal-600",
+                supplies: "인라인스케이트 본체, 무릎/팔꿈치 보호장비 및 안전 헬멧 필수 착용"
+            },
+            {
+                id: 7,
+                title: "원어민 회화 & 스토리 리딩",
+                instructor: "Teacher David Smith",
+                category: "study",
+                categoryKo: "📚 교과/외국어",
+                target: "3~6학년",
+                targetType: "upper",
+                time: "화, 목 / 15:00 ~ 16:30",
+                days: ["화", "목"],
+                cost: 45000,
+                desc: "풍부한 상황극과 챈트를 통해 외국어 말하기의 부끄러움을 덜어내고 흥미진진한 영문 동화 스토리 리딩을 함께 학습합니다.",
+                color: "from-rose-500 to-pink-600",
+                supplies: "북 스토어 리딩북 교재 (수업 전 별도 공지)"
+            },
+            {
+                id: 8,
+                title: "수리 창의력 체스 교실",
+                instructor: "오태양 국제 마스터",
+                category: "study",
+                categoryKo: "📚 교과/외국어",
+                target: "1~6학년",
+                targetType: "all",
+                time: "금 / 15:00 ~ 16:30",
+                days: ["금"],
+                cost: 20000,
+                desc: "공간 지각과 전략적 수 읽기 과정을 이해하여 전반적인 뇌의 인지 구조를 높이고 마인드 스포츠 가치를 키우는 두뇌 퍼즐 교실입니다.",
+                color: "from-rose-500 to-pink-600",
+                supplies: "교재용 고급형 마그네틱 보드 키트 기본 제공"
+            }
+        ];
+
+        // 플래너 장바구니 상태
+        let plannerState = [];
+        
+        // 현재 적용된 필터 상태
+        let currentGradeFilter = 'all';
+        let currentCatFilter = 'all';
+
+        // 앱 초기 구동
+        window.onload = function() {
+            renderClasses();
+            updatePlannerUI();
+        }
+
+        // 강좌 리스트 출력하기
+        function renderClasses() {
+            const container = document.getElementById('class-list-container');
+            const searchKeyword = document.getElementById('class-search').value.toLowerCase();
+            
+            container.innerHTML = '';
+
+            const filtered = classesData.filter(item => {
+                // 키워드 조건
+                const matchesKeyword = item.title.toLowerCase().includes(searchKeyword) || 
+                                       item.instructor.toLowerCase().includes(searchKeyword);
+                
+                // 학년 조건
+                let matchesGrade = true;
+                if (currentGradeFilter !== 'all') {
+                    matchesGrade = item.targetType === currentGradeFilter || item.targetType === 'all';
+                }
+
+                // 분야 조건
+                let matchesCat = true;
+                if (currentCatFilter !== 'all') {
+                    matchesCat = item.category === currentCatFilter;
+                }
+
+                return matchesKeyword && matchesGrade && matchesCat;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-1 md:col-span-2 text-center py-16 bg-white rounded-2xl border border-slate-100">
+                        <div class="text-slate-300 text-5xl mb-4"><i class="fa-solid fa-graduation-cap"></i></div>
+                        <h5 class="text-slate-700 font-bold text-lg mb-1">검색 결과가 없습니다.</h5>
+                        <p class="text-slate-400 text-sm">다른 키워드나 필터 조건을 탐색해 보세요.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filtered.forEach(cls => {
+                const inPlanner = plannerState.some(item => item.id === cls.id);
+                const buttonText = inPlanner ? '선택 취소' : '수강 설계 추가';
+                const buttonColor = inPlanner 
+                    ? 'bg-rose-50 text-rose-600 hover:bg-rose-100' 
+                    : 'bg-primary-50 text-primary-600 hover:bg-primary-100';
+
+                const cardHtml = `
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition duration-200 overflow-hidden flex flex-col justify-between">
+                        <div class="p-5 space-y-3">
+                            <div class="flex justify-between items-start gap-2">
+                                <span class="text-[10px] font-bold tracking-wide uppercase px-2.5 py-1 rounded-full bg-slate-100 text-slate-500">
+                                    ${cls.categoryKo}
+                                </span>
+                                <span class="text-xs font-semibold text-slate-500">
+                                    ${cls.target}
+                                </span>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-base md:text-lg text-slate-800 hover:text-primary-600 cursor-pointer" onclick="openModal(${cls.id})">
+                                    ${cls.title}
+                                </h4>
+                                <span class="text-xs text-slate-400 font-medium">${cls.instructor}</span>
+                            </div>
+                            <p class="text-xs text-slate-500 line-clamp-2 leading-relaxed h-9">
+                                ${cls.desc}
+                            </p>
+                            <div class="pt-3 border-t border-slate-100/80 space-y-1.5 text-xs">
+                                <div class="flex items-center gap-1.5 text-slate-600">
+                                    <i class="fa-solid fa-clock text-slate-400 text-[11px] w-4"></i>
+                                    <span>${cls.time}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 text-slate-600">
+                                    <i class="fa-solid fa-won-sign text-slate-400 text-[11px] w-4"></i>
+                                    <span class="font-semibold text-primary-700">${cls.cost.toLocaleString()}원 <span class="text-[10px] text-slate-400 font-normal">(월)</span></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 flex gap-2">
+                            <button onclick="openModal(${cls.id})" class="flex-1 border border-slate-100 hover:bg-slate-50 text-slate-500 py-2 rounded-xl text-xs font-semibold transition">
+                                강과 상세
+                            </button>
+                            <button onclick="togglePlanner(${cls.id})" class="flex-1 py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 ${buttonColor}">
+                                <i class="fa-solid ${inPlanner ? 'fa-minus' : 'fa-plus'}"></i> ${buttonText}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.insertAdjacentHTML('beforeend', cardHtml);
+            });
+        }
+
+        // 검색어 입력 감지
+        document.getElementById('class-search').addEventListener('input', renderClasses);
+
+        // 학년 필터 제어
+        function filterGrade(grade) {
+            currentGradeFilter = grade;
+            document.querySelectorAll('.filter-btn-grade').forEach(btn => {
+                btn.className = "filter-btn-grade px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+            document.getElementById(`grade-btn-${grade}`).className = "filter-btn-grade active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-primary-600 text-white shadow-sm";
+            renderClasses();
+        }
+
+        // 분야 필터 제어
+        function filterCategory(cat) {
+            currentCatFilter = cat;
+            document.querySelectorAll('.filter-btn-cat').forEach(btn => {
+                btn.className = "filter-btn-cat px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-slate-100 text-slate-600 hover:bg-slate-200";
+            });
+            document.getElementById(`cat-btn-${cat}`).className = "filter-btn-cat active px-3.5 py-1.5 rounded-lg text-xs font-medium transition bg-primary-600 text-white shadow-sm";
+            renderClasses();
+        }
+
+        // 플래너 토글 처리 (장바구니 담기/빼기)
+        function togglePlanner(id) {
+            const index = plannerState.findIndex(item => item.id === id);
+            const foundClass = classesData.find(item => item.id === id);
+
+            if (index > -1) {
+                // 빼기
+                plannerState.splice(index, 1);
+                showToast("선택한 강좌가 플래너에서 제거되었습니다.");
+            } else {
+                // 더하기
+                plannerState.push(foundClass);
+                showToast(`[${foundClass.title}] 강좌를 설계안에 추가했습니다.`);
+            }
+
+            updatePlannerUI();
+            renderClasses();
+        }
+
+        // 플래너 UI 리액티브 업데이트
+        function updatePlannerUI() {
+            const badge = document.getElementById('cart-badge');
+            const countLabel = document.getElementById('planner-count');
+            const emptyBox = document.getElementById('planner-empty');
+            const itemsBox = document.getElementById('planner-items');
+            const warningBox = document.getElementById('conflict-warning');
+            const summaryBox = document.getElementById('planner-summary');
+            const summaryQty = document.getElementById('summary-qty');
+            const summaryTotal = document.getElementById('summary-total');
+
+            // 뱃지 업데이트
+            if (plannerState.length > 0) {
+                badge.innerText = plannerState.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            countLabel.innerText = `${plannerState.length}개 선택됨`;
+
+            if (plannerState.length === 0) {
+                emptyBox.classList.remove('hidden');
+                itemsBox.classList.add('hidden');
+                warningBox.classList.add('hidden');
+                summaryBox.classList.add('hidden');
+                itemsBox.innerHTML = '';
+                return;
+            }
+
+            // 비어있음 해제
+            emptyBox.classList.add('hidden');
+            itemsBox.classList.remove('hidden');
+            summaryBox.classList.remove('hidden');
+
+            // 아이템 리스트 렌더링
+            itemsBox.innerHTML = '';
+            let totalCost = 0;
+            let activeDays = [];
+            let isConflict = false;
+
+            plannerState.forEach(item => {
+                totalCost += item.cost;
+                
+                // 요일 겹침 탐색
+                item.days.forEach(day => {
+                    if (activeDays.includes(day)) {
+                        isConflict = true;
+                    } else {
+                        activeDays.push(day);
+                    }
+                });
+
+                const itemHtml = `
+                    <div class="bg-slate-50 border border-slate-100/80 p-3.5 rounded-xl flex items-center justify-between gap-3">
+                        <div class="min-w-0">
+                            <span class="text-[9px] font-bold text-slate-400 block tracking-wider">${item.categoryKo} · ${item.target}</span>
+                            <span class="font-bold text-sm text-slate-800 block truncate">${item.title}</span>
+                            <span class="text-xs text-slate-500 font-medium mt-0.5 block">${item.time}</span>
+                        </div>
+                        <button onclick="togglePlanner(${item.id})" class="text-slate-400 hover:text-rose-500 transition p-1 text-sm">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                `;
+                itemsBox.insertAdjacentHTML('beforeend', itemHtml);
+            });
+
+            // 일정 충돌 경고
+            if (isConflict) {
+                warningBox.classList.remove('hidden');
+            } else {
+                warningBox.classList.add('hidden');
+            }
+
+            // 결제 요약 반영
+            summaryQty.innerText = `${plannerState.length}과목`;
+            summaryTotal.innerText = `${totalCost.toLocaleString()}원`;
+        }
+
+        // 플래너 초기화
+        function resetPlanner() {
+            plannerState = [];
+            updatePlannerUI();
+            renderClasses();
+            showToast("수강 설계안을 완전히 비웠습니다.");
+        }
+
+        // 설계 저장 및 공유 기능
+        function sharePlan() {
+            if (plannerState.length === 0) {
+                showToast("공유할 수강 설계안이 비어있습니다. 먼저 강좌를 담아보세요.");
+                return;
+            }
+
+            let text = `[늘푸른초등학교 방과후학교 수강설계안]\n\n`;
+            let total = 0;
+            plannerState.forEach((item, idx) => {
+                text += `${idx + 1}. ${item.title} (${item.target} / ${item.time}) - ${item.cost.toLocaleString()}원\n`;
+                total += item.cost;
+            });
+            text += `\n* 예상 총 강좌료: ${total.toLocaleString()}원 (재료비 별도)\n* 접수 일정: 7월 6일(월) 09:00 선착순 마감`;
+
+            // 복사 로직 (보안 iFrame 대응)
+            const tempElem = document.createElement('textarea');
+            tempElem.value = text;
+            document.body.appendChild(tempElem);
+            tempElem.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempElem);
+
+            showToast("수강 계획서 텍스트가 클립보드에 복사되었습니다! 친구나 부모님께 공유해 보세요.");
+        }
+
+        // 모달창 오픈
+        function openModal(id) {
+            const cls = classesData.find(item => item.id === id);
+            if (!cls) return;
+
+            document.getElementById('modal-title').innerText = cls.title;
+            document.getElementById('modal-subtitle').innerText = cls.instructor;
+            document.getElementById('modal-category').innerText = cls.categoryKo;
+            document.getElementById('modal-target').innerText = cls.target;
+            document.getElementById('modal-time').innerText = cls.time;
+            document.getElementById('modal-instructor').innerText = cls.instructor;
+            document.getElementById('modal-cost').innerText = `${cls.cost.toLocaleString()}원`;
+            document.getElementById('modal-desc').innerText = cls.desc;
+            document.getElementById('modal-additional').innerHTML = `- 준비물 및 특이사항: ${cls.supplies}<br>- 본 수강비와 교육 교구비는 수강생 상황에 따라 상이할 수 있습니다.`;
+
+            // 카테고리별 테마 헤더 그라데이션 적용
+            const headerBg = document.getElementById('modal-header-bg');
+            headerBg.className = `p-6 text-white relative bg-gradient-to-r ${cls.color}`;
+
+            // 모달 하단 담기 버튼 처리
+            const actionBtn = document.getElementById('modal-action-btn');
+            const inPlanner = plannerState.some(item => item.id === cls.id);
+            if (inPlanner) {
+                actionBtn.innerText = "이 강좌 설계안에서 제거";
+                actionBtn.className = "flex-1 bg-rose-600 hover:bg-rose-700 text-white py-3 rounded-xl text-sm font-bold transition";
+                actionBtn.onclick = () => { togglePlanner(cls.id); closeModal(); };
+            } else {
+                actionBtn.innerText = "관심 강좌에 추가";
+                actionBtn.className = "flex-1 bg-primary-600 hover:bg-primary-700 text-white py-3 rounded-xl text-sm font-bold transition";
+                actionBtn.onclick = () => { togglePlanner(cls.id); closeModal(); };
+            }
+
+            document.getElementById('detail-modal').classList.remove('hidden');
+            document.getElementById('detail-modal').classList.add('flex');
+        }
+
+        // 모달창 닫기
+        function closeModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            document.getElementById('detail-modal').classList.remove('flex');
+        }
+
+        // 플래너 스크롤 이동
+        function scrollToCart() {
+            const planner = document.getElementById('planner-box');
+            planner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            // 하이라이팅 깜빡임 애니메이션 효과 부여
+            planner.classList.add('ring-4', 'ring-primary-500', 'ring-offset-2');
+            setTimeout(() => {
+                planner.classList.remove('ring-4', 'ring-primary-500', 'ring-offset-2');
+            }, 1500);
+        }
+
+        // 자주 묻는 질문 아코디언 핸들러
+        function toggleFaq(id) {
+            const ans = document.getElementById(`faq-ans-${id}`);
+            const icon = document.getElementById(`faq-icon-${id}`);
+            
+            if (ans.classList.contains('hidden')) {
+                ans.classList.remove('hidden');
+                icon.classList.add('rotate-180');
+            } else {
+                ans.classList.add('hidden');
+                icon.classList.remove('rotate-180');
+            }
+        }
+
+        // 토스트 알림 표시
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').innerText = message;
+            
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
